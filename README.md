@@ -148,10 +148,6 @@ agent-golang/
 
 <div align="center">
 
-**如果这个项目对你有帮助，请给个 Star ⭐ 支持一下！**
-
-[![Bilibili](https://img.shields.io/badge/🎬_B站_Space-481791559-fb7299?style=for-the-badge&logo=bilibili&logoColor=white)](https://space.bilibili.com/481791559)
-
 <img src="docs/images/vx.png" width="160" alt="微信"/>
 
 </div>
