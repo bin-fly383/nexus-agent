@@ -6,7 +6,7 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/app"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/service"
+	"github.com/bin-fly383/nexus-agent/internal/service"
 )
 
 // Handler HTTP 处理器集合（持有全部业务服务）。

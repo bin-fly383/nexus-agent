@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
 )
 
 // Model 网关所需的最小抽象（教学版只依赖这一个接口）。

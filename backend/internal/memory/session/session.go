@@ -11,8 +11,8 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/model"
 )
 
 // Repo 会话/消息数据访问。

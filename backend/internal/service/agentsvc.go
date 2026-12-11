@@ -8,11 +8,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/pagination"
-	"github.com/chengpeng-cp/nexus-agent/internal/repo"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/pagination"
+	"github.com/bin-fly383/nexus-agent/internal/repo"
 )
 
 // AgentService Agent CRUD。

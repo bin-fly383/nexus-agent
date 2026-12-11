@@ -9,7 +9,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/model"
 )
 
 // RegisterCodeExec 注册 code_exec（沙箱执行 + 审计落库）。

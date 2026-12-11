@@ -7,7 +7,7 @@ package memory
 import (
 	"strings"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
 )
 
 // ShortTermConfig 短期记忆配置。

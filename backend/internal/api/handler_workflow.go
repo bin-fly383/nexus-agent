@@ -6,8 +6,8 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/app"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/service"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/service"
 )
 
 // ListWorkflows GET /api/v1/workflows

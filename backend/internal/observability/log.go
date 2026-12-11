@@ -4,7 +4,7 @@ package observability
 import (
 	"go.uber.org/zap"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/observability/logger"
+	"github.com/bin-fly383/nexus-agent/internal/observability/logger"
 )
 
 // LogInfo 信息日志。

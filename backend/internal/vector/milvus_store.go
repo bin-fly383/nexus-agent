@@ -8,7 +8,7 @@ import (
 	"github.com/milvus-io/milvus-sdk-go/v2/client"
 	"github.com/milvus-io/milvus-sdk-go/v2/entity"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/infra"
+	"github.com/bin-fly383/nexus-agent/internal/infra"
 )
 
 // MilvusStore 基于 milvus-sdk-go 的实现。

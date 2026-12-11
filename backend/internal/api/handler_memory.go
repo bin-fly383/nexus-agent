@@ -6,7 +6,7 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/app"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/service"
+	"github.com/bin-fly383/nexus-agent/internal/service"
 )
 
 // ListMemories GET /api/v1/memories —— 我的长期记忆列表。

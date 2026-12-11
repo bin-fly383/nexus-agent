@@ -46,7 +46,7 @@ make compose-core          # 起 PostgreSQL/Redis/MinIO/Milvus；make compose-up
 ### ② 数据库迁移 + 初始化管理员
 
 ```bash
-NX_SEED_ADMIN_PASSWORD='设置一个至少 16 位的管理员密码' make migrate
+NX_SEED_ADMIN_PASSWORD='设置一个至少 6 位的管理员密码' make migrate
 ```
 
 首次迁移会用该密码创建 `admin`。未设置此变量时会生成随机的一次性密码并显示在迁移命令输出中，请安全保存。

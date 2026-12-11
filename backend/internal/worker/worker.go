@@ -22,11 +22,11 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/engine"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/loader"
-	"github.com/chengpeng-cp/nexus-agent/internal/repo"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/rag/engine"
+	"github.com/bin-fly383/nexus-agent/internal/rag/loader"
+	"github.com/bin-fly383/nexus-agent/internal/repo"
 )
 
 // 流与消费组命名。

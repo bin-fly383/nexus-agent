@@ -22,8 +22,8 @@ import (
 	_ "github.com/golang-migrate/migrate/v4/source/file"       // file:// 读取 migrations/ 目录
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/infra"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/infra"
 )
 
 func main() {
@@ -155,7 +155,7 @@ func bootstrapPassword() (password string, generated bool, err error) {
 		}
 		password = base64.RawURLEncoding.EncodeToString(raw)
 	}
-	if len(password) < 16 {
+	if len(password) < 6 {
 		return "", false, fmt.Errorf("NX_SEED_ADMIN_PASSWORD must contain at least 16 characters")
 	}
 	return password, generated, nil

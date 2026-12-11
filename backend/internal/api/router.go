@@ -18,7 +18,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/common/expfmt"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/security"
+	"github.com/bin-fly383/nexus-agent/internal/security"
 )
 
 // Register 全量路由注册。

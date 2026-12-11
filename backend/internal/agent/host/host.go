@@ -17,10 +17,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/agent"
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/agent/runtime"
+	"github.com/bin-fly383/nexus-agent/internal/agent"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/agent/runtime"
 )
 
 // Expert 一个专家 Agent 的配置（由 service 层从 agents 表组装）。

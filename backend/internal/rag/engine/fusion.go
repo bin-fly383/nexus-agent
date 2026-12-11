@@ -16,8 +16,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/vector"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/vector"
 )
 
 // FusedChunk 融合后的分块。

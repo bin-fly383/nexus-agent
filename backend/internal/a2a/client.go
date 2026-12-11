@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
 )
 
 // Client A2A 远程 Agent 客户端。

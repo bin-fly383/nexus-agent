@@ -10,14 +10,14 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/engine"
-	"github.com/chengpeng-cp/nexus-agent/internal/repo"
-	"github.com/chengpeng-cp/nexus-agent/internal/security"
-	"github.com/chengpeng-cp/nexus-agent/internal/tool"
-	"github.com/chengpeng-cp/nexus-agent/internal/vector"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/rag/engine"
+	"github.com/bin-fly383/nexus-agent/internal/repo"
+	"github.com/bin-fly383/nexus-agent/internal/security"
+	"github.com/bin-fly383/nexus-agent/internal/tool"
+	"github.com/bin-fly383/nexus-agent/internal/vector"
 	"gorm.io/gorm"
 )
 

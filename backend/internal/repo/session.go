@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/model"
 )
 
 // SessionRepo 会话/消息表。

@@ -4,7 +4,7 @@ package api
 import (
 	"fmt"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
 )
 
 // logInfo 包装 observability.LogInfo。
