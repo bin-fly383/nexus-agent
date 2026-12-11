@@ -145,9 +145,3 @@ agent-golang/
 每集均遵循「回顾目标 → Demo → 代码走读 → 验证 → 理论 → 总结」结构。
 
 ---
-
-<div align="center">
-
-<img src="docs/images/vx.png" width="160" alt="微信"/>
-
-</div>
