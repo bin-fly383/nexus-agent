@@ -10,7 +10,7 @@ import (
 	"github.com/milvus-io/milvus-sdk-go/v2/client"
 	"github.com/milvus-io/milvus-sdk-go/v2/entity"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/config"
 )
 
 // NewMilvus 初始化 Milvus gRPC 客户端。

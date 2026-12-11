@@ -12,11 +12,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/agent"
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/tool"
+	"github.com/bin-fly383/nexus-agent/internal/agent"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/tool"
 )
 
 // Runner Agent 运行器统一接口（Host/Expert/CLI 都面向它编程）。

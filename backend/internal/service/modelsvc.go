@@ -8,10 +8,10 @@ package service
 import (
 	"context"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/repo"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/repo"
 )
 
 // 模型类型（与 model 包常量对齐的内部简写）。

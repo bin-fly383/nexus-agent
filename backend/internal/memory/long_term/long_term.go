@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/vector"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/vector"
 )
 
 // MemoryRepo 记忆元数据访问。

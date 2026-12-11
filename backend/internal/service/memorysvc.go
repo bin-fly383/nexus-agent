@@ -7,10 +7,10 @@ package service
 import (
 	"context"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/memory/long_term"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/pagination"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/memory/long_term"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/pagination"
 )
 
 // memoryCollection 长期记忆向量集合（与 long_term.Manager 保持一致）。

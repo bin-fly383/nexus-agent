@@ -10,8 +10,8 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability/logger"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/observability/logger"
 )
 
 // NewPG 初始化 GORM PostgreSQL 连接。

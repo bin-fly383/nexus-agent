@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 )

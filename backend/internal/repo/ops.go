@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/model"
 )
 
 // MemoryRepo 长期记忆表（实现 long_term.MemoryRepo）。

@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/a2a"
-	"github.com/chengpeng-cp/nexus-agent/internal/agent"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/a2a"
+	"github.com/bin-fly383/nexus-agent/internal/agent"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
 )
 
 // A2AService 远程 Agent 注册表业务。

@@ -20,7 +20,7 @@ import (
 )
 
 // instrumentationName 埋点库标识，会写进 span 的 instrumentation_scope。
-const instrumentationName = "github.com/chengpeng-cp/nexus-agent"
+const instrumentationName = "github.com/bin-fly383/nexus-agent"
 
 // InitTracer 初始化 OTel TracerProvider。
 // endpoint 形如 http://127.0.0.1:4318（Jaeger OTLP HTTP 端口）。

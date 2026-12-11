@@ -6,8 +6,8 @@ import (
 
 	"github.com/cloudwego/hertz/pkg/app"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
-	"github.com/chengpeng-cp/nexus-agent/internal/service"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/service"
 )
 
 // RegisterReq 注册请求。

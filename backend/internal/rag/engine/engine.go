@@ -16,13 +16,13 @@ import (
 
 	"gorm.io/datatypes"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/loader"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/splitter"
-	"github.com/chengpeng-cp/nexus-agent/internal/vector"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/rag/loader"
+	"github.com/bin-fly383/nexus-agent/internal/rag/splitter"
+	"github.com/bin-fly383/nexus-agent/internal/vector"
 )
 
 // ChunkRepo 分块数据访问（repo 层实现注入）。

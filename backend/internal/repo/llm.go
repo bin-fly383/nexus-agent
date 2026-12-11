@@ -3,10 +3,11 @@ package repo
 
 import (
 	"context"
+	"errors"
 
 	"gorm.io/gorm"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/model"
 )
 
 // LLMRepo 供应商/模型配置表。
@@ -85,17 +86,27 @@ func (r *LLMRepo) GetModel(ctx context.Context, id int64) (*model.ModelConfig, e
 }
 
 // DefaultModel 按别名取默认模型（config.llm.default_chat 指向 alias）。
+//
+// 每次查询都必须新建 *gorm.DB：GORM 的链式对象在 Preload/WithContext 之后 clone
+// 已归零，不能再复用 —— 第一次 First 会把 Error/SQL 写回同一个语句，第二次查询
+// 会被直接短路（带上第一次的 alias 条件且不再查库），回退分支等于失效。
 func (r *LLMRepo) DefaultModel(ctx context.Context, alias string, typ string) (*model.ModelConfig, error) {
 	var m model.ModelConfig
-	q := r.db.WithContext(ctx).Preload("Provider")
-	err := q.Where("alias = ? AND type = ? AND status = 1", alias, typ).First(&m).Error
+	err := r.db.WithContext(ctx).Preload("Provider").
+		Where("alias = ? AND type = ? AND status = 1", alias, typ).
+		First(&m).Error
 	if err == nil {
 		return &m, nil
 	}
-	if err != gorm.ErrRecordNotFound {
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
 	// 别名不存在时回退：该类型的 is_default 或 priority 最小者
-	err = q.Where("type = ? AND status = 1", typ).Order("is_default DESC, priority ASC").First(&m).Error
-	return &m, err
+	if err := r.db.WithContext(ctx).Preload("Provider").
+		Where("type = ? AND status = 1", typ).
+		Order("is_default DESC, priority ASC").
+		First(&m).Error; err != nil {
+		return nil, err
+	}
+	return &m, nil
 }

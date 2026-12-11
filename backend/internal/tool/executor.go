@@ -5,7 +5,7 @@ package tool
 import (
 	"context"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
 )
 
 // Executor 工具执行器：Agent 运行时的唯一工具入口。

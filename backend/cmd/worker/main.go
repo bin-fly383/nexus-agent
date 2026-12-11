@@ -12,17 +12,17 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
-	"github.com/chengpeng-cp/nexus-agent/internal/infra"
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
-        "github.com/chengpeng-cp/nexus-agent/internal/observability/logger"
-        "github.com/chengpeng-cp/nexus-agent/internal/security"
-	"github.com/chengpeng-cp/nexus-agent/internal/rag/engine"
-	"github.com/chengpeng-cp/nexus-agent/internal/repo"
-	"github.com/chengpeng-cp/nexus-agent/internal/service"
-	"github.com/chengpeng-cp/nexus-agent/internal/vector"
-	"github.com/chengpeng-cp/nexus-agent/internal/worker"
+	"github.com/bin-fly383/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/infra"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
+        "github.com/bin-fly383/nexus-agent/internal/observability/logger"
+        "github.com/bin-fly383/nexus-agent/internal/security"
+	"github.com/bin-fly383/nexus-agent/internal/rag/engine"
+	"github.com/bin-fly383/nexus-agent/internal/repo"
+	"github.com/bin-fly383/nexus-agent/internal/service"
+	"github.com/bin-fly383/nexus-agent/internal/vector"
+	"github.com/bin-fly383/nexus-agent/internal/worker"
 )
 
 func main() {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/config"
 )
 
 // NewRedis 初始化 Redis 客户端。

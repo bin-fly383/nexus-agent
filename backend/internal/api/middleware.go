@@ -11,8 +11,8 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
-	"github.com/chengpeng-cp/nexus-agent/internal/security"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/security"
 )
 
 // claimsKey 请求上下文中认证信息的键。

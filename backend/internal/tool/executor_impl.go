@@ -18,10 +18,10 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
-	"github.com/chengpeng-cp/nexus-agent/internal/model"
-	"github.com/chengpeng-cp/nexus-agent/internal/observability"
-	"github.com/chengpeng-cp/nexus-agent/internal/pkg/errcode"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
+	"github.com/bin-fly383/nexus-agent/internal/pkg/errcode"
 )
 
 // ToolRepo 工具定义数据访问（由 repository 实现注入）。

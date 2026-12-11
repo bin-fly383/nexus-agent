@@ -8,7 +8,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/llm"
+	"github.com/bin-fly383/nexus-agent/internal/llm"
 )
 
 // Summarizer 摘要器。

@@ -8,7 +8,7 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 
-	"github.com/chengpeng-cp/nexus-agent/internal/config"
+	"github.com/bin-fly383/nexus-agent/internal/config"
 )
 
 // NewMinIO 初始化 MinIO 客户端并确保桶存在。
