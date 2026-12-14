@@ -1,7 +1,7 @@
 // Package naive 手撕最小实现集（教学对照专用，不进生产链路）。
 //
 // 本文件是 ReAct 循环的"手撕版"（对齐 td.md §8.3）：
-// 用最直白的代码展示 Agent 的思考-行动闭环，生产版见 ../runtime/react_loop.go。
+// 用最直白的代码展示 Agent 的思考-行动闭环，生产版见 ../runtime/runner.go。
 // Ep 03 视频会逐行走读本文件，随后与 eino/生产版分屏对照。
 package naive
 
@@ -33,7 +33,7 @@ type NaiveAgent struct {
 	Model         Model
 	Tools         Tools
 	Desc, FbDesc  *llm.ModelDescriptor
-	MaxIterations int          // 安全阀①：最大迭代次数
+	MaxIterations int           // 安全阀①：最大迭代次数
 	StepTimeout   time.Duration // 安全阀②：单步超时
 	MaxBudget     int           // 安全阀③：Token 预算
 }

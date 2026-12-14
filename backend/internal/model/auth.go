@@ -35,6 +35,8 @@ type Session struct {
 	MessageCount int            `json:"message_count"`
 	TokenUsage   int64          `json:"token_usage"`
 	LastMsgAt    *time.Time     `json:"last_msg_at"`
+	// LastMemoryExtractMsgID 长期记忆已抽取到的消息 ID（增量检查点，属内部状态不对外）。
+	LastMemoryExtractMsgID int64 `json:"-"`
 	Metadata     datatypes.JSON `gorm:"type:jsonb;default:'{}'" json:"metadata"`
 	CreatedAt    time.Time      `json:"created_at"`
 	UpdatedAt    time.Time      `json:"updated_at"`

@@ -180,7 +180,10 @@ func (s *ChatService) buildRunInput(ctx context.Context, session *model.Session,
 			var b strings.Builder
 			b.WriteString("【关于用户的长期记忆】\n")
 			for _, m := range mems {
-				b.WriteString("- " + m.Content + "\n")
+				// b.WriteString("- " + m.Content + "\n")
+				b.WriteString("- ")
+				b.WriteString(m.Content)
+				b.WriteString("\n")
 			}
 			memoryBlock = b.String()
 		}
@@ -373,6 +376,7 @@ func (s *ChatService) pump(
 			assistant.Metadata = traceJSON // 决策链可视化数据源
 		}
 	}
+	// context.Background() 落库不随请求取消，保证 SSE 断开也能落库
 	if err := repo.CreateMessage(context.Background(), assistant); err != nil {
 		observability.LogWarn("persist assistant message failed", "session_id", session.ID, "error", err.Error())
 	}
@@ -388,15 +392,34 @@ func (s *ChatService) pump(
 		Model: model_, PromptTokens: promptTk, CompletionTokens: completionTk,
 	})
 
-	// 异步长期记忆抽取（每 N 条消息触发，失败静默 —— 记忆是增强不是依赖）
+	// 异步长期记忆抽取：每积累 extractEvery 条新消息触发一次，只抽检查点之后的增量
+	// （失败静默 —— 记忆是增强不是依赖）
 	extractEvery := s.svcs.Deps.Cfg.Agent.MemoryExtractEvery
 	if ag.MemoryLongEnabled && s.memory != nil && extractEvery > 0 {
+		sessionID, userID, agentID := session.ID, session.UserID, ag.ID
 		go func() {
 			bgCtx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 			defer cancel()
-			msgs, err := repo.ListMessages(bgCtx, session.ID, extractEvery)
-			if err == nil && len(msgs) > 0 {
-				_ = s.memory.ExtractAndStore(bgCtx, session.UserID, &ag.ID, historyToLLM(msgs))
+
+			sess, err := repo.GetSession(bgCtx, sessionID)
+			if err != nil {
+				return
+			}
+			from := sess.LastMemoryExtractMsgID
+			// 取检查点之后的新消息；不足 N 条说明还没攒够，等后续轮次
+			msgs, err := repo.ListMessagesAfter(bgCtx, sessionID, from, extractEvery)
+			if err != nil || len(msgs) < extractEvery {
+				return
+			}
+			// 先 CAS 抢占检查点，避免并发 pump 重复抽取同一批消息
+			if ok, err := repo.AdvanceMemoryExtract(bgCtx, sessionID, from, msgs[len(msgs)-1].ID); err != nil || !ok {
+				return
+			}
+			if err := s.memory.ExtractAndStore(bgCtx, userID, &agentID, historyToLLM(msgs)); err != nil {
+				// 抽取失败：回滚检查点，下轮可重试（bgCtx 可能已超时，用独立短超时 ctx）
+				rbCtx, rbCancel := context.WithTimeout(context.Background(), 5*time.Second)
+				_, _ = repo.AdvanceMemoryExtract(rbCtx, sessionID, msgs[len(msgs)-1].ID, from)
+				rbCancel()
 			}
 		}()
 	}
