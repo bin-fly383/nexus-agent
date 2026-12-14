@@ -1,9 +1,9 @@
 // OpenAI 兼容协议实现：覆盖 DeepSeek / 通义 / 智谱 / Kimi / 豆包 Ark / Ollama。
 //
 // 教学要点（Ep 02）：
-//   1. Chat Completions 的消息协议：assistant 的 tool_calls 如何回传、tool 消息如何接续；
-//   2. SSE 流式解析：delta 增量拼接、tool_calls 按 index 聚合片段、[DONE] 终止帧；
-//   3. 手写 SSE 解析是理解"流式输出本质"的最佳练习（对比 eino 内部实现）。
+//  1. Chat Completions 的消息协议：assistant 的 tool_calls 如何回传、tool 消息如何接续；
+//  2. SSE 流式解析：delta 增量拼接、tool_calls 按 index 聚合片段、[DONE] 终止帧；
+//  3. 手写 SSE 解析是理解"流式输出本质"的最佳练习（对比 eino 内部实现）。
 package llm
 
 import (
@@ -61,11 +61,11 @@ type streamOptions struct {
 }
 
 type openaiMsg struct {
-	Role             string        `json:"role"`
-	Content          any           `json:"content"` // string 或 null（有 tool_calls 时）
-	ReasoningContent string        `json:"reasoning_content,omitempty"`
-	ToolCalls        []openaiCall  `json:"tool_calls,omitempty"`
-	ToolCallID       string        `json:"tool_call_id,omitempty"`
+	Role             string       `json:"role"`
+	Content          any          `json:"content"` // string 或 null（有 tool_calls 时）
+	ReasoningContent string       `json:"reasoning_content,omitempty"`
+	ToolCalls        []openaiCall `json:"tool_calls,omitempty"`
+	ToolCallID       string       `json:"tool_call_id,omitempty"`
 }
 
 type openaiCall struct {
@@ -118,6 +118,8 @@ func toOpenAIMsgs(msgs []Message) []openaiMsg {
 			for _, tc := range m.ToolCalls {
 				om.ToolCalls = append(om.ToolCalls, openaiCall{
 					ID: tc.ID, Type: "function",
+					// 在 Go 里，判断两个“没有类型名的 struct”是不是同一类型时，tag 也算比较条件之一 —— 两个匿名结构体只有字段名、类型、顺序、tag 全都一样才算同一类型。
+					// 所以这段字面量的 tag 必须和 openaiCall 定义里（openai_compatible.go:75-78）一字不差，否则连编译都过不了，另外这里是赋值而不是转换
 					Function: struct {
 						Name      string `json:"name,omitempty"`
 						Arguments string `json:"arguments,omitempty"`

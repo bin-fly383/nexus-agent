@@ -86,6 +86,16 @@ func (r *SessionRepo) ListMessagesAfter(ctx context.Context, sessionID string, a
 	return list, err
 }
 
+// AdvanceMemoryExtract 推进长期记忆抽取检查点。
+// CAS 语义：只有检查点仍等于 fromID 时才更新成功，返回是否抢到本轮抽取权，
+// 防止同一会话的并发 pump 拿到同一批消息重复抽取。
+func (r *SessionRepo) AdvanceMemoryExtract(ctx context.Context, sessionID string, fromID, toID int64) (bool, error) {
+	res := r.db.WithContext(ctx).Model(&model.Session{}).
+		Where("id = ? AND last_memory_extract_msg_id = ?", sessionID, fromID).
+		Update("last_memory_extract_msg_id", toID)
+	return res.RowsAffected == 1, res.Error
+}
+
 // UpdateSessionStats 会话统计累加（消息数 +1、Token 累计、最近消息时间）。
 func (r *SessionRepo) UpdateSessionStats(ctx context.Context, sessionID string, addTokens int64) error {
 	return r.db.WithContext(ctx).Model(&model.Session{}).
