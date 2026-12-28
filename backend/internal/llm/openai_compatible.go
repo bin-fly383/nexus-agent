@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -22,12 +23,15 @@ import (
 type openaiCompatibleProvider struct {
 	providerCode string
 	httpClient   *http.Client
+	clientOnce   sync.Once // clientOnce 保证 httpClient 只初始化一次（Gateway 会并发复用同一个 provider）
 }
 
 func (p *openaiCompatibleProvider) client() *http.Client {
-	if p.httpClient == nil {
-		p.httpClient = &http.Client{Timeout: 0} // 超时由 ctx 控制
-	}
+	p.clientOnce.Do(func() {
+		if p.httpClient == nil {
+			p.httpClient = &http.Client{Timeout: 0} // 超时由 ctx 控制
+		}
+	})
 	return p.httpClient
 }
 

@@ -49,9 +49,16 @@ func (r *SessionRepo) UpdateSession(ctx context.Context, s *model.Session) error
 	return r.db.WithContext(ctx).Save(s).Error
 }
 
-// DeleteSession 删除会话（软删由 gorm.DeletedAt 支持；此处物理删除消息级联在 service）。
+// DeleteSession 删除会话及其全部消息。
+// messages.session_id 外键没有 ON DELETE CASCADE，需在同一事务内先删消息再删会话，
+// 否则删除带消息的会话会触发外键约束错误（SQLSTATE 23503）。
 func (r *SessionRepo) DeleteSession(ctx context.Context, id string) error {
-	return r.db.WithContext(ctx).Delete(&model.Session{}, "id = ?", id).Error
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("session_id = ?", id).Delete(&model.Message{}).Error; err != nil {
+			return err
+		}
+		return tx.Delete(&model.Session{}, "id = ?", id).Error
+	})
 }
 
 // CreateMessage 追加消息。

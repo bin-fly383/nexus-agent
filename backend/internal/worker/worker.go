@@ -172,7 +172,7 @@ func (w *Worker) process(ctx context.Context, stream, group string, msg redis.XM
 	}
 	if err := handler(ctx, docID); err != nil {
 		log.Printf("[worker] doc-etl %d failed: %v", docID, err)
-		w.deadLetter(ctx, stream, msg.ID, docID, err)
+		w.deadLetter(ctx, stream, msg.ID, docID, err) // 实际上第一次 handler 失败就直接进死信
 		return
 	}
 	_ = w.rdb.XAck(ctx, stream, group, msg.ID).Err()
@@ -221,13 +221,13 @@ func (w *Worker) handleDocETL(ctx context.Context, docID int64) error {
 	doc.Status = model.DocStatusParsing
 	_ = repos.KB.UpdateDoc(ctx, doc)
 
-	// ③ 对象存储取回原文
+	// ③ 对象存储取回原文 E
 	data, err := w.getObject(ctx, doc.ObjectKey)
 	if err != nil {
 		return fmt.Errorf("get object: %w", err)
 	}
 
-	// ④ 解析（PDF/DOCX/MD/TXT/HTML）
+	// ④ 解析（PDF/DOCX/MD/TXT/HTML） T
 	loaded, err := loader.Load(doc.Filename, data)
 	if err != nil {
 		return fmt.Errorf("parse %s: %w", doc.Filename, err)
@@ -235,7 +235,7 @@ func (w *Worker) handleDocETL(ctx context.Context, docID int64) error {
 	doc.Status = model.DocStatusChunking
 	_ = repos.KB.UpdateDoc(ctx, doc)
 
-	// ⑤ 索引：分块落库 + 向量化（engine 内部推进 embedding）
+	// ⑤ 索引：分块落库 + 向量化（engine 内部推进 embedding） L
 	if err := w.engine.IndexDocument(ctx, kb, doc, loaded); err != nil {
 		return fmt.Errorf("index: %w", err)
 	}

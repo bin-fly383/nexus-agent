@@ -101,7 +101,7 @@ func (s *MilvusStore) Upsert(ctx context.Context, collection string, records []R
 // KBDenseField 稠密向量列名。
 const KBDenseField = "dense"
 
-// Search 最近邻检索。
+// Search 最近邻检索。查询向量 → TopK 命中
 func (s *MilvusStore) Search(ctx context.Context, collection string, vector []float32, topK int) ([]SearchHit, error) {
 	// HNSW 搜索参数：ef 决定候选队列长度（越大越准越慢）
 	sp, err := entity.NewIndexHNSWSearchParam(64)

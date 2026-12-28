@@ -12,8 +12,8 @@ import (
 
 // ShortTermConfig 短期记忆配置。
 type ShortTermConfig struct {
-	Window      int    // 保留最近 N 条消息
-	TokenBudget int    // 上下文 Token 预算
+	Window      int // 保留最近 N 条消息
+	TokenBudget int // 上下文 Token 预算
 }
 
 // DefaultShortTermConfig 默认配置。
@@ -40,6 +40,7 @@ func NewShortTerm(cfg ShortTermConfig) *ShortTerm {
 //	[system] + [摘要前缀(若有)] + [最近窗口内的消息]
 //
 // 超预算时的裁剪顺序（教学点：先裁工具结果，它们通常最长且可再生成）：
+//
 //	① 丢窗口外消息 ② 压缩最旧的工具 Observation ③ 触发摘要（上层调用 Summarize）
 func (s *ShortTerm) Apply(msgs []llm.Message) []llm.Message {
 	// ① 滑动窗口
@@ -58,6 +59,7 @@ func (s *ShortTerm) Apply(msgs []llm.Message) []llm.Message {
 	out = append(out, msgs...)
 
 	// ③ Token 预算：从最旧的工具消息开始压缩
+	// Todo：未来考虑工具消息落库时（目前role为tool的数据不落库，仅通过trace给前端回放），下面这段代码需要修改
 	budget := s.cfg.TokenBudget
 	for i := range out {
 		budget -= estimateMsgTokens(out[i])

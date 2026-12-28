@@ -16,6 +16,7 @@ import (
 
 	"github.com/bin-fly383/nexus-agent/internal/llm"
 	"github.com/bin-fly383/nexus-agent/internal/model"
+	"github.com/bin-fly383/nexus-agent/internal/observability"
 	"github.com/bin-fly383/nexus-agent/internal/vector"
 )
 
@@ -58,6 +59,12 @@ func NewManager(gateway *llm.Gateway, extractMdl, embedMdl func() *llm.ModelDesc
 	}
 }
 
+// EnsureCollection 确保长期记忆向量集合存在。
+// 必须在启动时调用：集合不存在时检索与写入都会失败（当前调用方按"记忆是增强"降级静默）。
+func (m *Manager) EnsureCollection(ctx context.Context, dim int) error {
+	return m.store.EnsureCollection(ctx, m.collection, dim)
+}
+
 // extractPrompt 事实抽取提示词。
 const extractPrompt = `从对话中提取关于用户的长期有用事实（偏好、背景、约束、进行中的事项）。
 规则：1. 每条事实一句独立陈述；2. 只输出 JSON 数组，无其他文字；3. 无可提取内容输出 []。
@@ -73,7 +80,10 @@ func (m *Manager) ExtractAndStore(ctx context.Context, userID int64, agentID *in
 	// ① LLM 抽取事实
 	var b strings.Builder
 	for _, msg := range msgs {
-		b.WriteString(msg.Role + ": " + msg.Content + "\n")
+		b.WriteString(msg.Role)
+		b.WriteString(": ")
+		b.WriteString(msg.Content)
+		b.WriteByte('\n')
 	}
 	resp, _, err := m.gateway.Chat(ctx, m.extractMdl(), nil, &llm.ChatRequest{
 		Messages: []llm.Message{
@@ -98,17 +108,32 @@ func (m *Manager) ExtractAndStore(ctx context.Context, userID int64, agentID *in
 	}
 
 	// ③ 相似查询已有记忆
-	existing, err := m.store.Search(ctx, m.collection, factVecs[0], 10)
+	// Todo：这里仅用第一条事实召回，后续考虑存在多条事实的情况
+	hits, err := m.store.Search(ctx, m.collection, factVecs[0], 10)
 	if err != nil {
-		existing = nil // 检索失败不阻塞写入
+		hits = nil // 检索失败不阻塞写入
 	}
-	candidates := make([]string, 0, len(existing))
-	for _, h := range existing {
-		if mm, e := m.repo.ListActive(ctx, userID, agentID, 50); e == nil {
-			for _, item := range mm {
-				if item.ID == h.ID {
-					candidates = append(candidates, fmt.Sprintf(`{"id":%d,"content":%q}`, item.ID, item.Content))
+	candidates := make([]string, 0, len(hits))
+	if len(hits) > 0 {
+		all, err := m.repo.ListActive(ctx, userID, agentID, 50) // 预加载用户记忆，避免重复查询
+		if err != nil {
+			observability.LogWarn("list active memories failed", "err", err.Error())
+		} else {
+			byID := make(map[int64]model.Memory, len(all))
+			for _, mm := range all {
+				byID[mm.ID] = mm
+			}
+
+			for _, h := range hits {
+				item, ok := byID[h.ID]
+				if !ok {
+					continue // 预加载中没有的记忆，可能已被删除或归档
 				}
+				raw, _ := json.Marshal(struct {
+					ID      int64  `json:"id"`
+					Content string `json:"content"`
+				}{item.ID, item.Content})
+				candidates = append(candidates, string(raw))
 			}
 		}
 	}

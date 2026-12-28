@@ -33,8 +33,9 @@ const KBVectorField = "dense"
 //
 //	字段：id(主键=chunk_id) / doc_id / seq / content / page / dense(FLOAT_VECTOR)
 //	注：Milvus 2.5 原生 BM25 全文检索需增加 SPARSE_FLOAT_VECTOR 字段 + BM25 Function，
-//	教学版关键词检索由 internal/rag/retriever/keyword.go 自研实现（可对照讲解），
-//	原生稀疏检索作为进阶演进（见 td.md §13）。
+//	当前未实现（仅稠密检索）。关键词检索由 PG 侧 repo 层的 KeywordSearch（ILIKE 粗召回 +
+//	Go 侧 TF-IDF 打分）配合 engine/fusion.go 的 extractTerms 自研实现，
+//	Todo: 原生稀疏检索作为进阶演进（见 td.md §13）。
 func NewKBSchema(collection string, dim int) *entity.Schema {
 	return entity.NewSchema().WithName(collection).WithDescription("nexus-agent knowledge base").
 		WithField(entity.NewField().WithName("id").WithDataType(entity.FieldTypeInt64).WithIsPrimaryKey(true)).

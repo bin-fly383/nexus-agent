@@ -167,7 +167,8 @@ func (r *KBRepo) ListByIDs(ctx context.Context, ids []int64) ([]model.DocumentCh
 // KeywordSearch 关键词检索（BM25-lite，教学自研版）。
 //
 // 两步走（教学点：全文检索的本质 = 召回 + 打分）：
-//  1. SQL 粗召回：任一分词 ILIKE 命中的候选（走 pg_trgm GIN 索引可加速，见迁移）；
+//  1. SQL 粗召回：任一分词 ILIKE 命中的候选（当前未建 pg_trgm / GIN 索引，为全表扫描；
+//     数据量大时可加 pg_trgm 扩展 + GIN 索引加速）；
 //  2. Go 精排：TF-IDF 打分 —— tf(词频) × idf(逆文档频率，基于候选池近似)。
 func (r *KBRepo) KeywordSearch(ctx context.Context, kbID int64, terms []string, limit int) ([]engine.ScoredChunk, error) {
 	if len(terms) == 0 {

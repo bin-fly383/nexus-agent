@@ -1,0 +1,17 @@
+# SearXNG 配置（NexusAgent web_search 工具的后端）
+#
+# 背景：docker-compose 以只读方式把本目录挂到容器的 /etc/searxng。
+# 这里必须预先存在 settings.yml，否则容器首次启动时无法自动生成而报错。
+# 已预置随机 secret_key，正式部署时建议重新生成：openssl rand -hex 32
+use_default_settings: true
+
+server:
+  secret_key: "0c214ed895f8ae6e0320cba76503e30922212f8058d6c80d7764c191e751c5ba"
+  limiter: false
+  public_instance: false
+
+search:
+  # 必须开启 json：NexusAgent 调用时带 format=json
+  formats:
+    - html
+    - json

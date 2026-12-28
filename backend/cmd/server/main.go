@@ -106,6 +106,7 @@ func run() error {
 	repos := repo.New(db)
 	reg := tool.NewRegistry()
 	tool.RegisterSimple(reg)
+	tool.RegisterTextStats(reg)
 	tool.RegisterWeb(reg, tool.SearchConfig{SearxngURL: cfg.Search.SearxngURL})
 	tool.RegisterFiles(reg, tool.FileOpsConfig{BaseDir: "./data/files", MaxSize: 10 << 20})
 	tool.RegisterDBQuery(reg, db)
@@ -150,6 +151,9 @@ func run() error {
 
 	// ===== ⑩ 长期记忆（抽取用低成本 chat 模型，实时解析） =====
 	memoryMgr := long_term.NewManager(gateway, svcs.DefaultChat, svcs.DefaultEmbedding, repos.Memory, store)
+	if err := memoryMgr.EnsureCollection(ctx, cfg.Milvus.Dim); err != nil {
+		observability.LogWarn("ensure memories collection failed, long-term memory degraded", "err", err.Error())
+	}
 	svcs.Chat.SetLongTermMemory(memoryMgr)
 	svcs.Memory.SetManager(memoryMgr)
 
