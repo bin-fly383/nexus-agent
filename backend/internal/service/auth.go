@@ -118,6 +118,7 @@ func (s *AuthService) Refresh(ctx context.Context, refreshToken string) (*securi
 	if err != nil {
 		return nil, errcode.ErrInternal.WithCause(err)
 	}
+	// 刷新时原子轮换 Refresh Token（Redis Lua 脚本保证原子性，避免并发刷新导致的重复签发）。
 	rotated, err := rotateRefreshTokenScript.Run(ctx, s.rdb,
 		[]string{refreshKey(claims.UserID)}, refreshToken, pair.RefreshToken,
 		s.jwt.RefreshTTL().Milliseconds()).Int()

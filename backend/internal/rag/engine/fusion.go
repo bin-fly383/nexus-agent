@@ -37,7 +37,7 @@ func Fuse(denseHits []vector.SearchHit, kwHits []ScoredChunk, k float64, topN in
 	// 以 chunk ID 为键聚合两路名次
 	byID := map[int64]*entry{}
 
-	rank := func(i int) float64 { return 1.0 / (k + float64(i+1)) } // 名次从 1 计
+	rank := func(i int) float64 { return 1.0 / (k + float64(i+1)) } // 名次从 1 计。k 越大，名次差异被压得越平
 	for i, h := range denseHits {
 		byID[h.ID] = &entry{chunk: chunkFromHit(h)}
 		_ = i

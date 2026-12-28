@@ -99,6 +99,7 @@ func (e *Engine) IndexDocument(ctx context.Context, kb *model.KnowledgeBase, doc
 				DocumentID: doc.ID,
 				Seq:        c.Seq,
 				Content:    c.Content,
+				TokenCount: llm.EstimateTokens(c.Content),
 				Meta:       datatypes.JSON(fmt.Sprintf(`{"page":%d}`, c.Page)),
 			})
 		}
@@ -252,6 +253,7 @@ func (e *Engine) Retrieve(ctx context.Context, kb *model.KnowledgeBase, query st
 	}
 
 	// ⑤ Rerank（可选：取值函数返回 nil 描述符时跳过）
+	// 把 (query, document) 拼在一起送进模型，直接输出一个相关性分（0~1 量纲），替换掉 RRF 融合分数（量纲仅 1/(k+rank) ≈ 0.01~0.03，两者不可比）。
 	var final []FusedChunk
 	reranked := false
 	if rerankMdl := e.rerankMdl(); rerankMdl != nil && len(fused) > 0 {

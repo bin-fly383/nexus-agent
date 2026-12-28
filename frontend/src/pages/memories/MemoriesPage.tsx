@@ -12,14 +12,16 @@ import {
   Badge,
   Button,
   EmptyState,
-  Input,
   PageHeader,
+  Select,
   Spinner,
 } from '@/components/ui/primitives';
 import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { listSessions } from '@/api/chat';
 import { archiveMemory, deleteMemory, extractMemory, listMemories } from '@/api/memory';
 import type { Memory } from '@/types/memory';
+import type { Session } from '@/types/chat';
 import { fullTime, relativeTime } from '@/lib/format';
 import { errMsg } from '@/lib/request';
 import { toast } from '@/stores/ui';
@@ -58,6 +60,8 @@ export function MemoriesPage() {
   const [loading, setLoading] = useState(true);
   const [extractOpen, setExtractOpen] = useState(false);
   const [sessionId, setSessionId] = useState('');
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
   const [extracting, setExtracting] = useState(false);
   const [archivingId, setArchivingId] = useState<number | null>(null);
   const [delTarget, setDelTarget] = useState<Memory | null>(null);
@@ -125,11 +129,25 @@ export function MemoriesPage() {
     }
   };
 
+  /** 打开手动抽取弹窗，并拉取会话列表供按标题选择 */
+  const openExtract = () => {
+    setSessionId('');
+    setExtractOpen(true);
+    setSessionsLoading(true);
+    void listSessions({ page: 1, page_size: 100 })
+      .then((p) => setSessions(p.list))
+      .catch((e) => {
+        setSessions([]);
+        toast.err(errMsg(e));
+      })
+      .finally(() => setSessionsLoading(false));
+  };
+
   /** 手动触发一次长期记忆抽取 */
   const doExtract = async () => {
     const sid = sessionId.trim();
     if (!sid) {
-      toast.err('请填写会话 ID');
+      toast.err('请选择会话');
       return;
     }
     setExtracting(true);
@@ -151,7 +169,7 @@ export function MemoriesPage() {
       <PageHeader
         title="长期记忆"
         desc="跨会话沉淀的用户与 Agent 记忆，可归档或删除"
-        action={<Button onClick={() => setExtractOpen(true)}>记住一次对话</Button>}
+        action={<Button onClick={openExtract}>记住一次对话</Button>}
       />
 
       {loading ? (
@@ -291,14 +309,29 @@ export function MemoriesPage() {
             void doExtract();
           }}
         >
-          <label className="field-label">会话 ID *</label>
-          <Input
+          <label className="field-label">会话 *</label>
+          <Select
             value={sessionId}
+            disabled={sessionsLoading}
             onChange={(e) => setSessionId(e.target.value)}
-            placeholder="输入要抽取记忆的会话 ID"
-          />
+          >
+            <option value="">
+              {sessionsLoading
+                ? '加载会话中…'
+                : sessions.length === 0
+                  ? '暂无可选会话'
+                  : '请选择会话'}
+            </option>
+            {sessions.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.title}（{s.message_count} 条 · {relativeTime(s.last_msg_at ?? s.created_at)}）
+              </option>
+            ))}
+          </Select>
           <p className="mt-1 text-xs text-ash">
-            将对指定会话执行长期记忆抽取，结果稍后出现在列表中
+            {sessions.length === 0 && !sessionsLoading
+              ? '暂无会话，请先在「对话」页发起一次对话'
+              : '将对所选会话执行长期记忆抽取，结果稍后出现在列表中'}
           </p>
         </form>
       </Modal>

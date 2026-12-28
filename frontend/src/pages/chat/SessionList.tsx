@@ -6,6 +6,8 @@ import { clsx } from 'clsx';
 import { relativeTime } from '@/lib/format';
 import { useChat } from '@/stores/chat';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { errMsg } from '@/lib/request';
+import { toast } from '@/stores/ui';
 
 export function SessionList() {
   const {
@@ -21,6 +23,7 @@ export function SessionList() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [delId, setDelId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   // 首次挂载拉列表 + 列表入场 stagger
@@ -118,10 +121,21 @@ export function SessionList() {
         content="删除后该会话的全部消息不可恢复，确认删除？"
         danger
         confirmText="删除"
-        onCancel={() => setDelId(null)}
+        loading={deleting}
+        onCancel={() => {
+          if (!deleting) setDelId(null);
+        }}
         onConfirm={async () => {
-          if (delId) await removeSession(delId);
-          setDelId(null);
+          if (!delId || deleting) return;
+          setDeleting(true);
+          try {
+            await removeSession(delId);
+            setDelId(null);
+          } catch (e) {
+            toast.err(errMsg(e));
+          } finally {
+            setDeleting(false);
+          }
         }}
       />
     </div>

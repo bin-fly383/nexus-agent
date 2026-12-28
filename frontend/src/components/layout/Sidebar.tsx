@@ -72,7 +72,7 @@ export function Sidebar() {
       <div className="px-5 py-4 text-[10px] leading-relaxed text-ash">
         NexusAgent v1.0
         <br />
-        Go · Eino · React
+        Go · React
       </div>
     </aside>
   );

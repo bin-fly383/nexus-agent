@@ -116,7 +116,7 @@ func (s *KBService) DeleteKB(ctx context.Context, userID, id int64) error {
 	return s.svcs.Deps.Repos.KB.DeleteKB(ctx, id)
 }
 
-// UploadDoc 上传文档：对象存储 + 建档 + 投递 ETL 任务。
+// UploadDoc 上传文档：对象存储 + 建档 + 投递 ETL (Extract, Transform, Load)任务。
 func (s *KBService) UploadDoc(ctx context.Context, userID, kbID int64, filename string, data []byte) (*model.Document, error) {
 	if len(data) > MaxDocSize {
 		return nil, errcode.ErrFileTooLarge
@@ -140,6 +140,8 @@ func (s *KBService) UploadDoc(ctx context.Context, userID, kbID int64, filename 
 	if err := s.svcs.Deps.Repos.KB.CreateDoc(ctx, doc); err != nil {
 		return nil, errcode.ErrInternal.WithCause(err)
 	}
+	kb.DocCount++
+	_ = s.svcs.Deps.Repos.KB.UpdateKB(ctx, kb)
 	objectKey := infra.ObjectKey(kb.ID, doc.ID, filename)
 	doc.ObjectKey = objectKey
 	if err := s.svcs.Deps.Repos.KB.UpdateDoc(ctx, doc); err != nil {
@@ -186,7 +188,14 @@ func (s *KBService) DeleteDoc(ctx context.Context, userID, kbID, docID int64) er
 			return errcode.ErrInternal.WithCause(err)
 		}
 	}
-	return s.svcs.Deps.Repos.KB.DeleteDoc(ctx, docID)
+	if err := s.svcs.Deps.Repos.KB.DeleteDoc(ctx, docID); err != nil {
+		return err
+	}
+	if kb.DocCount > 0 {
+		kb.DocCount--
+	}
+	_ = s.svcs.Deps.Repos.KB.UpdateKB(ctx, kb)
+	return nil
 }
 
 // ListChunks 分块列表。

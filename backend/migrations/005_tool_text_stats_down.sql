@@ -1,0 +1,1 @@
+DELETE FROM tools WHERE code = 'text_stats';

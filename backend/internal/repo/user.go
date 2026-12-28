@@ -69,7 +69,7 @@ func (r *UserRepo) GetByUsername(ctx context.Context, username string) (*model.U
 	return &u, nil
 }
 
-// ExistsBy 徽记查询：用户名/邮箱是否已存在。
+// ExistsBy 存在性查询：用户名/邮箱是否已存在。
 func (r *UserRepo) ExistsBy(ctx context.Context, username, email string) (bool, error) {
 	var count int64
 	err := r.db.WithContext(ctx).Model(&model.User{}).

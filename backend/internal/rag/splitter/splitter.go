@@ -10,7 +10,7 @@ import (
 
 // Splitter 分块器。
 type Splitter struct {
-	ChunkSize   int // 块大小（字符）
+	ChunkSize    int // 块大小（字符）
 	ChunkOverlap int // 重叠（字符）
 }
 
@@ -68,6 +68,13 @@ var separators = []string{"\n\n", "\n", "。", ".", " ", ""}
 
 // recursiveSplit 递归切分核心。
 func (s *Splitter) recursiveSplit(text string, page int) []Chunk {
+	return s.recursiveSplitFrom(text, page, 0)
+}
+
+// recursiveSplitFrom 从 separators[sepIdx:] 中选分隔符切分。
+// 关键约束：递归必须从下一个分隔符继续；对已经没有更细分隔符的超长片段走兜底硬切。
+// 否则同一分隔符会被保留在片段尾部并反复匹配，片段长度不变，导致无限递归（栈溢出）。
+func (s *Splitter) recursiveSplitFrom(text string, page int, sepIdx int) []Chunk {
 	text = strings.TrimSpace(text)
 	if text == "" {
 		return nil
@@ -77,7 +84,11 @@ func (s *Splitter) recursiveSplit(text string, page int) []Chunk {
 	}
 
 	// 找到能切分的第一个分隔符
-	for _, sep := range separators {
+	for i := sepIdx; i < len(separators); i++ {
+		sep := separators[i]
+		if sep == "" {
+			break
+		}
 		if !strings.Contains(text, sep) {
 			continue
 		}
@@ -86,9 +97,13 @@ func (s *Splitter) recursiveSplit(text string, page int) []Chunk {
 		var buf strings.Builder
 
 		for _, p := range parts {
-			// 单段就超长：递归更细粒度
-			if len([]rune(p)) > s.ChunkSize && sep != "" {
-				chunks = append(chunks, s.recursiveSplit(p, page)...)
+			// 单段就超长：换下一个（更细）分隔符递归；没有更细分隔符时由兜底硬切处理
+			if len([]rune(p)) > s.ChunkSize {
+				if strings.TrimSpace(buf.String()) != "" {
+					chunks = append(chunks, Chunk{Content: strings.TrimSpace(buf.String()), Page: page})
+					buf.Reset()
+				}
+				chunks = append(chunks, s.recursiveSplitFrom(p, page, i+1)...)
 				continue
 			}
 			// 缓冲拼接：超过块大小则收块，并回填 overlap
